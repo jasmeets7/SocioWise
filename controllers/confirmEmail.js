@@ -10,7 +10,7 @@ exports.confirmToken = (req, res, next) => {
             _id: v.user._id,
             active:true
         });
-        User.update({ _id: v.user._id }, user).then((result)=>{
+        User.updateOne({ _id: v.user._id }, user).then((result)=>{
             generateFriendsList(v.user._id)
             res.status(200).json({
                 message: "Congratulations your account is verified now proceed to Log-in to use our website!"

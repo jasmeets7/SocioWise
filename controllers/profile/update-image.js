@@ -44,7 +44,7 @@ exports.updateImage = (req, res, next) => {
     });
 
     imagePath = url+imagePath;
-    User.update({ _id: req.body.id }, user).then((result)=>{
+    User.updateOne({ _id: req.body.id }, user).then((result)=>{
         res.status(201).json({
             message: "Image Updated Sucessfully!!",
             result: result,
